@@ -1,0 +1,340 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הצטרפות - ארגון מדריכי הכושר הישראלי</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/x-icon" href="images/icon_x.png">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700&display=swap');
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #f7fafc;
+            color: #2d3748;
+        }
+
+        .hero-section-join {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('images/join1.jpg') center/cover no-repeat;
+            min-height: 50vh;
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeInAnimation 1s forwards;
+            animation-delay: var(--delay);
+        }
+
+        @keyframes fadeInAnimation {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Dynamic Header Styles (Copied from index.html) */
+        #main-header {
+            height: 5.5rem; /* גובה התחלתי קטן יותר */
+            transition: height 0.3s ease-in-out;
+            display: flex;
+            align-items: center;
+        }
+
+            #main-header.scrolled {
+                height: 4rem; /* גובה קטן יותר לאחר גלילה */
+            }
+
+            #main-header a {
+                transition: all 0.3s ease-in-out;
+            }
+
+            #main-header.scrolled a {
+                transform: scale(0.9); /* מכווץ את כל הלוגו והטקסט יחד */
+            }
+
+            #main-header nav {
+                transition: all 0.3s ease-in-out;
+            }
+
+            #main-header.scrolled nav {
+                transform: scale(0.95); /* מכווץ את הניווט פחות */
+            }
+
+            #main-header #logo-icon {
+                width: 2.5rem;
+                height: 2.5rem;
+                transition: all 0.3s ease-in-out;
+            }
+
+            #main-header.scrolled #logo-icon {
+                width: 2.2rem;
+                height: 2.2rem;
+            }
+
+            #main-header #logo-text {
+                font-size: 1.5rem;
+                transition: all 0.3s ease-in-out;
+            }
+
+            #main-header.scrolled #logo-text {
+                font-size: 1.3rem;
+            }
+
+        /* Pricing Card Styles */
+        .pricing-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .pricing-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+            }
+
+        /* Message Box Styles */
+        .message-box {
+            display: none;
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            max-width: 300px;
+            background-color: #48bb78;
+            color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+            .message-box.error {
+                background-color: #ef4444;
+            }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Section 1: Header - כותרת עליונה -->
+    <header id="main-header" class="bg-white shadow-sm sticky top-0 z-50 px-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2 space-x-reverse text-gray-800">
+                <svg id="logo-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dumbbell text-blue-600">
+                    <path d="m6.5 6.5 11 11" />
+                    <path d="m21 21-1-1" />
+                    <path d="m3 3 1 1" />
+                    <path d="m18 22 4-4" />
+                    <path d="m2 6 4-4" />
+                    <path d="m3 10 7-7" />
+                    <path d="m14 21 7-7" />
+                </svg>
+                <span id="logo-text" class="font-bold">ארגון מדריכי הכושר</span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-8 space-x-reverse">
+                <a href="about.html" class="text-gray-600 hover:text-blue-600 transition-colors duration-300">אודותינו</a>
+                <a href="benefits.html" class="text-gray-600 hover:text-blue-600 transition-colors duration-300">הטבות לחברים</a>
+                <a href="instructors.html" class="text-gray-600 hover:text-blue-600 transition-colors duration-300">מדריכים</a>
+                <!-- קישור פעיל לעמוד הנוכחי -->
+                <a href="join.html" class="bg-blue-600 text-white py-2 px-4 rounded-full font-semibold hover:bg-blue-700 transition-colors duration-300">הצטרפות</a>
+            </nav>
+            <button class="md:hidden text-gray-800">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section 2: Hero Section - אזור גיבור לעמוד ההצטרפות -->
+        <section class="hero-section-join text-white flex items-center justify-center text-center">
+            <div class="p-8 max-w-4xl fade-in" style="--delay: 0s;">
+                <h1 class="text-5xl md:text-6xl font-bold mb-4">הצטרפות לארגון</h1>
+                <p class="text-lg md:text-xl">בואו להיות חלק מקהילת מדריכי הכושר המובילה בישראל.</p>
+            </div>
+        </section>
+
+        <!-- Section 3: Pricing Plans - תוכניות הצטרפות -->
+        <section class="py-20 px-6 bg-white text-center">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="text-4xl font-bold mb-12 fade-in" style="--delay: 0.2s;">תוכניות הצטרפות</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                    <!-- Pricing Plan 1: Free Trial (Soon) -->
+                    <div class="pricing-card p-8 bg-gray-50 rounded-xl shadow-lg relative fade-in" style="--delay: 0.4s;">
+                        <span class="absolute top-4 left-4 bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full font-bold text-sm">בקרוב</span>
+                        <h3 class="text-3xl font-bold mb-4">חבילת היכרות</h3>
+                        <p class="text-gray-600 text-lg mb-6">
+                            הצטרפות כדי להכיר את כל היתרונות של הארגון לפני שמתחייבים.
+                        </p>
+                        <div class="text-4xl font-bold mb-4">₪99 <span class="text-lg font-normal text-gray-500">לשנה</span></div>
+                        <ul class="list-disc list-inside space-y-2 text-gray-600 text-lg mb-8 text-right">
+                            <li>גישה לקהילה ופורומים</li>
+                            <li>עדכונים מקצועיים שוטפים</li>
+                            <li>גישה מוגבלת להטבות</li>
+                        </ul>
+                        <button class="w-full bg-gray-400 text-white font-semibold py-3 px-8 rounded-full cursor-not-allowed">הצטרפות (בקרוב)</button>
+                    </div>
+
+                    <!-- Pricing Plan 2: Full Membership (Soon) -->
+                    <div class="pricing-card p-8 bg-gray-50 rounded-xl shadow-lg relative fade-in" style="--delay: 0.6s;">
+                        <span class="absolute top-4 left-4 bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full font-bold text-sm">בקרוב</span>
+                        <h3 class="text-3xl font-bold mb-4">חברות מלאה</h3>
+                        <p class="text-gray-600 text-lg mb-6">
+                            חברות מלאה בארגון, המעניקה גישה לכל ההטבות והשירותים.
+                        </p>
+                        <div class="text-4xl font-bold mb-4">₪499 <span class="text-lg font-normal text-gray-500">לשנה</span></div>
+                        <ul class="list-disc list-inside space-y-2 text-gray-600 text-lg mb-8 text-right">
+                            <li>כל היתרונות של חבילת היכרות</li>
+                            <li>רענוני עזרה ראשונה מסובסדים</li>
+                            <li>הטבות בלעדיות על ביטוחים מקצועיים</li>
+                            <li>הנחות והסדרים על הכשרות וציוד</li>
+                            <li>זכאות להצגת פרופיל באתר הארגון</li>
+                        </ul>
+                        <button class="w-full bg-gray-400 text-white font-semibold py-3 px-8 rounded-full cursor-not-allowed">הצטרפות (בקרוב)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Email Signup - הרשמה לרשימת תפוצה -->
+        <section class="py-20 px-6 bg-blue-600 text-white text-center">
+            <div class="container mx-auto max-w-2xl fade-in" style="--delay: 0.8s;">
+                <h2 class="text-4xl font-bold mb-4">רוצים להיות מעודכנים?</h2>
+                <p class="text-lg mb-8">השאירו פרטים וקבלו עדכונים ראשונים על השקת תוכניות ההצטרפות והטבות חדשות.</p>
+                <form id="email-form" class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4 md:space-x-reverse">
+                    <input id="email-input" type="email" placeholder="האימייל שלך" class="w-full md:w-auto flex-1 px-4 py-3 rounded-full text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-white">
+                    <button id="submit-button" type="submit" class="w-full md:w-auto bg-white text-blue-600 font-semibold py-3 px-8 rounded-full hover:bg-gray-100 transition-colors duration-300">הרשמה</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Message Box for user feedback -->
+    <div id="message-box" class="message-box"></div>
+
+    <!-- Section 5: Footer - תחתית האתר -->
+    <footer class="bg-gray-800 text-white py-8 px-6">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 ארגון מדריכי הכושר הישראלי. כל הזכויות שמורות.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithCustomToken, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global variables provided by the Canvas environment
+        const firebaseConfig = {
+            apiKey: "AIzaSyAWTXUf7_HWj4_MWw2XVdlBTOJxnyA_c30",
+            authDomain: "coaches-320e1.firebaseapp.com",
+            projectId: "coaches-320e1",
+            storageBucket: "coaches-320e1.firebasestorage.app",
+            messagingSenderId: "908002087126",
+            appId: "1:908002087126:web:604518013de9a4261b7977",
+            measurementId: "G-H03XQNXDB5"
+        };
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        const showMessage = (message, isError = false) => {
+            const messageBox = document.getElementById('message-box');
+            messageBox.textContent = message;
+            if (isError) {
+                messageBox.classList.add('error');
+            } else {
+                messageBox.classList.remove('error');
+            }
+            messageBox.style.display = 'block';
+            setTimeout(() => {
+                messageBox.style.display = 'none';
+            }, 5000);
+        };
+
+        // --- Firebase Initialization and Auth ---
+        let db;
+        let auth;
+        const initFirebase = async () => {
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                console.log('Firebase initialized and authenticated successfully.');
+
+            } catch (error) {
+                console.error('Error initializing Firebase:', error);
+            }
+        };
+
+        // --- Email Registration Form Logic ---
+        const emailForm = document.getElementById('email-form');
+        const emailInput = document.getElementById('email-input');
+        const submitButton = document.getElementById('submit-button');
+
+        emailForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = emailInput.value.trim();
+
+            if (!db) {
+                showMessage('שגיאה: Firebase לא אותחל. נא לנסות שוב מאוחר יותר.', true);
+                return;
+            }
+
+            if (!email) {
+                showMessage('אנא הכנס כתובת אימייל תקפה.', true);
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitButton.textContent = 'שולח...';
+
+            try {
+                // Get the user ID for the document path
+                const userId = auth.currentUser?.uid || 'anonymous';
+                const emailCollectionPath = `/artifacts/${firebaseConfig.projectId}/users/${userId}/emails`;
+
+                await addDoc(collection(db, emailCollectionPath), {
+                    email: email,
+                    timestamp: serverTimestamp(),
+                });
+
+                showMessage('תודה! האימייל שלך נשמר בהצלחה.');
+                emailInput.value = '';
+
+            } catch (error) {
+                console.error('Error saving email:', error);
+                showMessage('אירעה שגיאה. נסה שוב מאוחר יותר.', true);
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = 'הרשמה';
+            }
+        });
+
+        initFirebase();
+    </script>
+
+    <!-- JavaScript to handle header shrink on scroll -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const header = document.getElementById('main-header');
+
+            const handleScroll = () => {
+                const scrollPosition = window.scrollY;
+                const scrollThreshold = 100;
+
+                if (scrollPosition > scrollThreshold) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            };
+
+            window.addEventListener('scroll', handleScroll);
+        });
+    </script>
+
+</body>
+</html>

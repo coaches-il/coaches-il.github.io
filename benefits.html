@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הטבות לחברים - ארגון מדריכי הכושר הישראלי</title>
+    <link rel="icon" type="image/x-icon" href="images/icon_x.png">
+
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700&display=swap');
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #f7fafc;
+            color: #2d3748;
+        }
+
+        .hero-section-benefits {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('images/benefits1.jpg') center/cover no-repeat;
+            min-height: 50vh;
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeInAnimation 1s forwards;
+            animation-delay: var(--delay);
+        }
+
+        @keyframes fadeInAnimation {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Dynamic Header Styles */
+        #main-header {
+            height: 5.5rem; /* גובה התחלתי קטן יותר */
+            transition: height 0.3s ease-in-out;
+            display: flex;
+            align-items: center;
+        }
+
+            #main-header.scrolled {
+                height: 4rem; /* גובה קטן יותר לאחר גלילה */
+            }
+
+            #main-header a {
+                transition: all 0.3s ease-in-out;
+            }
+
+            #main-header.scrolled a {
+                transform: scale(0.9); /* מכווץ את כל הלוגו והטקסט יחד */
+            }
+
+            #main-header nav {
+                transition: all 0.3s ease-in-out;
+            }
+
+            #main-header.scrolled nav {
+                transform: scale(0.95); /* מכווץ את הניווט פחות */
+            }
+
+            #main-header #logo-icon {
+                width: 2.5rem;
+                height: 2.5rem;
+                transition: all 0.3s ease-in-out;
+            }
+
+            #main-header.scrolled #logo-icon {
+                width: 2.2rem;
+                height: 2.2rem;
+            }
+
+            #main-header #logo-text {
+                font-size: 1.5rem;
+                transition: all 0.3s ease-in-out;
+            }
+
+            #main-header.scrolled #logo-text {
+                font-size: 1.3rem;
+            }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Section 1: Header - כותרת עליונה -->
+    <header id="main-header" class="bg-white shadow-sm sticky top-0 z-50 px-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2 space-x-reverse text-gray-800">
+                <svg id="logo-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dumbbell text-blue-600">
+                    <path d="m6.5 6.5 11 11" />
+                    <path d="m21 21-1-1" />
+                    <path d="m3 3 1 1" />
+                    <path d="m18 22 4-4" />
+                    <path d="m2 6 4-4" />
+                    <path d="m3 10 7-7" />
+                    <path d="m14 21 7-7" />
+                </svg>
+                <span id="logo-text" class="font-bold">ארגון מדריכי הכושר</span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-8 space-x-reverse">
+                <a href="about.html" class="text-gray-600 hover:text-blue-600 transition-colors duration-300">אודותינו</a>
+                <!-- קישור פעיל לעמוד הנוכחי -->
+                <a href="benefits.html" class="text-blue-600 font-bold transition-colors duration-300">הטבות לחברים</a>
+                <a href="instructors.html" class="text-gray-600 hover:text-blue-600 transition-colors duration-300">מדריכים</a>
+                <a href="join.html" class="bg-blue-600 text-white py-2 px-4 rounded-full font-semibold hover:bg-blue-700 transition-colors duration-300">הצטרפות</a>
+            </nav>
+            <button class="md:hidden text-gray-800">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section 2: Hero Section - אזור גיבור לעמוד ההטבות -->
+        <section class="hero-section-benefits text-white flex items-center justify-center text-center">
+            <div class="p-8 max-w-4xl fade-in" style="--delay: 0s;">
+                <h1 class="text-5xl md:text-6xl font-bold mb-4">הטבות לחברים</h1>
+                <p class="text-lg md:text-xl">הערך המוסף שלך כמדריך כושר בארגון המוביל בישראל.</p>
+            </div>
+        </section>
+
+        <!-- Section 3: Benefits Content - פירוט ההטבות -->
+        <section class="py-20 px-6 bg-white">
+            <div class="container mx-auto max-w-4xl">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                    <!-- Benefit 1: Insurance -->
+                    <div class="fade-in" style="--delay: 0.2s;">
+                        <div class="flex items-center space-x-4 space-x-reverse mb-4">
+                            <div class="flex-shrink-0 bg-blue-600 text-white p-3 rounded-full">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.418A9.955 9.955 0 0112 2.5a9.955 9.955 0 01-7.618 3.082M12 21.49l-7.49-7.49A10.02 10.02 0 012 12c0-5.523 4.477-10 10-10s10 4.477 10 10a10.02 10.02 0 01-2.51 7.49L12 21.49z"></path></svg>
+                            </div>
+                            <h2 class="text-3xl font-bold">ביטוחים מקצועיים במחירים מיוחדים</h2>
+                        </div>
+                        <p class="text-gray-600 text-lg mb-4">
+                            כחבר בארגון, אתה נהנה מהסדרים בלעדיים מול חברות הביטוח המובילות. אנו מאפשרים לך לרכוש ביטוחים מקצועיים (צד ג', אחריות מקצועית) בתעריפים מוזלים משמעותית, כדי שתוכל לעסוק במקצוע בראש שקט וביטחון מלא.
+                        </p>
+                        <p class="text-gray-600 text-lg">
+                            הביטוחים שלנו מותאמים במיוחד לצרכים של מדריכי כושר, ומכסים מגוון רחב של פעילויות והתמחויות, כולל אימונים אישיים, קבוצתיים, ופעילויות סטודיו.
+                        </p>
+                    </div>
+
+                    <!-- Benefit 2: First Aid -->
+                    <div class="fade-in" style="--delay: 0.4s;">
+                        <div class="flex items-center space-x-4 space-x-reverse mb-4">
+                            <div class="flex-shrink-0 bg-blue-600 text-white p-3 rounded-full">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                            </div>
+                            <h2 class="text-3xl font-bold">רענוני עזרה ראשונה והכשרות מקצועיות</h2>
+                        </div>
+                        <p class="text-gray-600 text-lg mb-4">
+                            הארגון שם דגש על מקצועיות ועדכניות. כחבר, אתה זכאי להשתתף בקורסים וסדנאות רענון תקופתיות בתחום עזרה ראשונה וחירום, כדי לשמור על הידע והמיומנויות שלך ברמה הגבוהה ביותר.
+                        </p>
+                        <p class="text-gray-600 text-lg">
+                            אנו מציעים גם גישה בלעדית להשתלמויות מקצועיות, ימי עיון וכנסים, שיסייעו לך להרחיב את סל הכלים המקצועי שלך ולהישאר תמיד בחזית התחום.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Final CTA - קריאה לפעולה אחרונה -->
+        <section class="py-20 px-6 bg-blue-600 text-white text-center">
+            <div class="container mx-auto fade-in" style="--delay: 0.6s;">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">הטבות ששווה להצטרף בשבילן!</h2>
+                <p class="text-lg md:text-xl mb-8">הצטרפו עוד היום וקחו את הקריירה שלכם לשלב הבא.</p>
+                <a href="join.html" class="bg-white text-blue-600 text-lg font-semibold py-3 px-8 rounded-full hover:bg-gray-100 transition-colors duration-300">הצטרף לארגון עוד היום!</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Section 5: Footer - תחתית האתר -->
+    <footer class="bg-gray-800 text-white py-8 px-6">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 ארגון מדריכי הכושר הישראלי. כל הזכויות שמורות.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript to handle header shrink on scroll -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const header = document.getElementById('main-header');
+
+            const handleScroll = () => {
+                const scrollPosition = window.scrollY;
+                const scrollThreshold = 100;
+
+                if (scrollPosition > scrollThreshold) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            };
+
+            window.addEventListener('scroll', handleScroll);
+        });
+    </script>
+
+</body>
+</html>

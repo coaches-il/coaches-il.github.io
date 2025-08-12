@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ארגון מדריכי הכושר הישראלי</title>
+    <link rel="icon" type="image/x-icon" href="images/icon_x.png">
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700&display=swap');
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #f7fafc;
+            color: #2d3748;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('images/index1.png') center/cover no-repeat;
+            min-height: 80vh;
+        }
+
+        .cta-button {
+            transition: all 0.3s ease;
+        }
+
+            .cta-button:hover {
+                transform: scale(1.05);
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+            }
+
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+            }
+
+        .testimonial-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+            .testimonial-card:hover {
+                transform: scale(1.03);
+            }
+        /* Fade-in animation for sections */
+        .fade-in {
+            opacity: 0;
+            animation: fadeInAnimation 1s forwards;
+            animation-delay: var(--delay);
+        }
+
+        @keyframes fadeInAnimation {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* New and optimized CSS for smooth header transition */
+        #main-header {
+            height: 6rem; /* הגובה ההתחלתי של סרגל הניווט */
+            transition: height 0.3s ease-in-out;
+            display: flex;
+            align-items: center;
+        }
+
+            #main-header.scrolled {
+                height: 4rem; /* הגובה הקטן יותר לאחר גלילה */
+            }
+
+            #main-header a {
+                transition: all 0.3s ease-in-out;
+            }
+
+            #main-header .scrolled a {
+                transform: scale(0.8); /* מכווץ את כל הלוגו והטקסט יחד */
+            }
+
+            #main-header .scrolled nav {
+                transform: scale(0.9);
+            }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Section 1: Header - כותרת עליונה -->
+    <header id="main-header" class="bg-white shadow-sm sticky top-0 z-50 px-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- הלוגו הועבר לצד שמאל והניווט לצד ימין -->
+            <a href="index.html" class="flex items-center space-x-2 space-x-reverse text-gray-800">
+                <!-- אייקון SVG חדש -->
+                <svg id="logo-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dumbbell text-blue-600 w-10 h-10">
+                    <path d="m6.5 6.5 11 11" />
+                    <path d="m21 21-1-1" />
+                    <path d="m3 3 1 1" />
+                    <path d="m18 22 4-4" />
+                    <path d="m2 6 4-4" />
+                    <path d="m3 10 7-7" />
+                    <path d="m14 21 7-7" />
+                </svg>
+                <span id="logo-text" class="font-bold text-2xl">ארגון מדריכי הכושר</span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-8 space-x-reverse">
+                <a href="about.html" class="text-gray-600 hover:text-blue-600 transition-colors duration-300">אודותינו</a>
+                <a href="benefits.html" class="text-gray-600 hover:text-blue-600 transition-colors duration-300">הטבות לחברים</a>
+                <a href="instructors.html" class="text-gray-600 hover:text-blue-600 transition-colors duration-300">מדריכים</a>
+                <a href="join.html" class="bg-blue-600 text-white py-2 px-4 rounded-full font-semibold hover:bg-blue-700 transition-colors duration-300 cta-button">הצטרפות</a>
+            </nav>
+            <!-- Mobile Menu button -->
+            <button class="md:hidden text-gray-800">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Section 2: Hero Section - אזור גיבור -->
+    <main>
+        <section class="hero-section text-white flex items-center justify-center text-center">
+            <div class="p-8 max-w-4xl fade-in" style="--delay: 0s;">
+                <h1 class="text-5xl md:text-6xl font-bold mb-4">מצטרפים לכוח. מצטרפים לארגון מדריכי הכושר הישראלי.</h1>
+                <p class="text-lg md:text-xl mb-8">מסגרת מקצועית, הטבות בלעדיות ותמיכה מלאה למדריך הכושר בישראל.</p>
+                <a href="join.html" class="bg-blue-600 text-white text-lg font-semibold py-3 px-8 rounded-full hover:bg-blue-700 transition-colors duration-300 cta-button">הצטרף עכשיו!</a>
+            </div>
+        </section>
+
+        <!-- Section 3: Benefits - יתרונות -->
+        <section class="py-20 px-6 bg-white text-center">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold mb-12 fade-in" style="--delay: 0.2s;">למה כדאי לך להצטרף לארגון?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Benefit 1 -->
+                    <div class="card p-8 bg-gray-50 rounded-xl shadow-lg fade-in" style="--delay: 0.4s;">
+                        <div class="text-blue-600 mb-4 mx-auto w-16 h-16 flex items-center justify-center rounded-full bg-blue-100">
+                            <!-- SVG for First Aid -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-2">הכשרות ורענונים</h3>
+                        <p class="text-gray-600">הכשרות מקצועיות ורענוני עזרה ראשונה שמעודכנים באופן קבוע.</p>
+                    </div>
+                    <!-- Benefit 2 -->
+                    <div class="card p-8 bg-gray-50 rounded-xl shadow-lg fade-in" style="--delay: 0.6s;">
+                        <div class="text-blue-600 mb-4 mx-auto w-16 h-16 flex items-center justify-center rounded-full bg-blue-100">
+                            <!-- SVG for Insurance -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.418A9.955 9.955 0 0112 2.5a9.955 9.955 0 01-7.618 3.082M12 21.49l-7.49-7.49A10.02 10.02 0 012 12c0-5.523 4.477-10 10-10s10 4.477 10 10a10.02 10.02 0 01-2.51 7.49L12 21.49z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-2">ביטוחים מוזלים</h3>
+                        <p class="text-gray-600">הסדרים מיוחדים לחברי הארגון לביטוחים מקצועיים במחירים אטרקטיביים.</p>
+                    </div>
+                    <!-- Benefit 3 -->
+                    <div class="card p-8 bg-gray-50 rounded-xl shadow-lg fade-in" style="--delay: 0.8s;">
+                        <div class="text-blue-600 mb-4 mx-auto w-16 h-16 flex items-center justify-center rounded-full bg-blue-100">
+                            <!-- SVG for Community -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h-7a4 4 0 01-4-4v-2a4 4 0 014-4h7m2 2l-3-3m0 6l3-3m-1-9h-10a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-10a2 2 0 00-2-2z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-2">קהילה מקצועית</h3>
+                        <p class="text-gray-600">שייכות לקהילה תומכת של מדריכים, עם שיתוף ידע וניסיון.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: About Us - אודותינו בקצרה -->
+        <section class="py-20 px-6 bg-gray-50">
+            <div class="container mx-auto text-center max-w-3xl fade-in" style="--delay: 1s;">
+                <h2 class="text-4xl font-bold mb-4">מי אנחנו?</h2>
+                <p class="text-gray-600 text-lg mb-8">ארגון מדריכי הכושר הישראלי הוקם במטרה להוות ארגון מקצועי עבור מדריכים מכל התחומים. אנו פועלים לקידום מעמד המקצוע, להנגשת הכשרות איכותיות ולהשגת הטבות בלעדיות לחברינו. החזון שלנו הוא לחזק את הקהילה וליצור רשת תמיכה שתאפשר לכל מדריך ומדריכה להצליח ולפרוח.</p>
+                <!-- הקישור עודכן -->
+                <a href="about.html" class="text-blue-600 font-semibold hover:underline">קרא עוד על הארגון →</a>
+            </div>
+        </section>
+
+        <!-- Section 5: Final CTA - קריאה לפעולה אחרונה -->
+        <section class="py-20 px-6 bg-blue-600 text-white text-center">
+            <div class="container mx-auto fade-in" style="--delay: 2s;">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">מוכנים לקחת את הקריירה לשלב הבא?</h2>
+                <p class="text-lg md:text-xl mb-8">הצטרפו עוד היום למאות המדריכים שכבר נהנים מכל היתרונות.</p>
+                <!-- הקישור עודכן -->
+                <a href="join.html" class="bg-white text-blue-600 text-lg font-semibold py-3 px-8 rounded-full hover:bg-gray-100 transition-colors duration-300 cta-button">הצטרף לארגון עוד היום!</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Section 6: Footer - תחתית האתר -->
+    <footer class="bg-gray-800 text-white py-8 px-6">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 ארגון מדריכי הכושר הישראלי. כל הזכויות שמורות.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript to handle header shrink on scroll -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const header = document.getElementById('main-header');
+
+            const handleScroll = () => {
+                const scrollPosition = window.scrollY;
+                const scrollThreshold = 100;
+
+                if (scrollPosition > scrollThreshold) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            };
+
+            window.addEventListener('scroll', handleScroll);
+        });
+    </script>
+
+</body>
+</html>
